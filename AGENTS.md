@@ -83,5 +83,5 @@ Check a GPU feature here before relying on it in anything built from this model:
 - **Decisions:** [D-09](https://github.com/h3ckman/forge/blob/main/docs/decisions/D-09-model-creation.md) (model creation), [D-23](https://github.com/h3ckman/forge/blob/main/docs/decisions/D-23-license-boundaries.md) (licenses), [D-51](https://github.com/h3ckman/forge/blob/main/docs/decisions/D-51-ai-providers-shared-instructions.md) (AI in Thingforge, including how models reach the device).
 
 ## Who to ask
-- **Your parent session first:** Manager · AI models, under Thingforge · Director.
+- **Your parent session first:** the session that briefed you, named in your brief (today, Manager · AI models, which works for Alex directly).
 - **Alex** for anything on forge's *Ask Alex first* list ([`docs/guides/working-with-claude.md`](https://github.com/h3ckman/forge/blob/main/docs/guides/working-with-claude.md)), and always before contacting upstream (issues, PRs, comments), creating a repo, spending on a paid API, or publishing weights or models.
