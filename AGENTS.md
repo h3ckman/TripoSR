@@ -3,8 +3,8 @@
 Alex's fork of [VAST-AI-Research/TripoSR](https://github.com/VAST-AI-Research/TripoSR) (MIT), kept as the pinned source of TripoSR for Thingforge's photo to 3D. Thingforge is an iPhone and iPad app for 3D printing; its plan and decisions live in [h3ckman/forge](https://github.com/h3ckman/forge). This file is the start for every agent, and for people too; `CLAUDE.md` only points here.
 
 ## What the fork is for
-- **A clean, pinned copy of upstream.** The private `h3ckman/forge-models` repo pins this fork at a commit and does everything else there: the cut at the triplane, the Core ML export, golden outputs, benchmarks and releases. Name `forge-models` freely; never quote it here, since this fork is public.
-- **What of ours goes in:** this guide, and small fixes the pipeline needs, each on its own branch with a PR into this fork's `main`. Pipeline code, notebooks, outputs and weights stay in `forge-models` or on disk.
+- **A clean, pinned copy of upstream.** `h3ckman/forge-private`, Thingforge's private repo for code and data (named `forge-models` until 2026-12-22), pins this fork at a commit and does everything else in its `models/` folder: the cut at the triplane, the Core ML export, golden outputs, benchmarks and releases. Name `forge-private` freely; never quote it here, since this fork is public.
+- **What of ours goes in:** this guide, and small fixes the pipeline needs, each on its own branch with a PR into this fork's `main`. Pipeline code, notebooks, outputs and weights stay in `forge-private` or on disk.
 - **Upstream is dormant:** its last code change merged on 2024-05-14 (d26e331); 107cefd (2026-06-04) only edits README badges. Take an upstream change only through a PR into this fork, after reading its diff. Nothing goes from here to upstream.
 
 ## TripoSR's shape
@@ -36,7 +36,7 @@ The stages in plain words, and the triplane explained: forge [`docs/design-pipel
 
 ## The rules
 - **Nothing secret in git:** no tokens (an `HF_TOKEN` included), keys or personal network details.
-- **No weights, models or large data in git:** weights stay in Hugging Face's cache or a local folder outside the repo; outputs go to `$TMPDIR`. Converted models are built and released from `forge-models` with SHA-256 checksums.
+- **No weights, models or large data in git:** weights stay in Hugging Face's cache or a local folder outside the repo; outputs go to `$TMPDIR`. Converted models are built and released from `forge-private` with SHA-256 checksums.
 - **Upstream's files stay as they are,** except for a small fix on its own branch and PR. Each new source file starts with an SPDX line: `# SPDX-License-Identifier: MIT`.
 - **No Claude attribution** in commits, PRs or comments.
 - **American English** in everything we write.
@@ -61,7 +61,7 @@ uv pip install --python <worktree>/.venv/bin/python -r <worktree>/requirements.t
 ```
 
 - The install reaches PyPI, GitHub (`torchmcubes`) and Hugging Face. `torchmcubes` compiles against the installed `torch`, so `torch` goes in first.
-- **Not built yet:** a run on MPS (needs the `run.py` fix above), a CPU marching-cubes fallback if `torchmcubes` won't build, and everything past the reference run (the cut, Core ML, ONNX, comparisons, benchmarks), which lives in `forge-models`.
+- **Not built yet:** a run on MPS (needs the `run.py` fix above), a CPU marching-cubes fallback if `torchmcubes` won't build, and everything past the reference run (the cut, Core ML, ONNX, comparisons, benchmarks), which lives in `forge-private`.
 
 ## Hardware references
 Check a GPU feature here before relying on it in anything built from this model:
